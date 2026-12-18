@@ -475,7 +475,7 @@ main {
 
 .full-video-item {
     width: 100%;
-    margin-bottom: 24px;
+    margin-bottom: 0px;
     background: #ffffff;
 }
 
