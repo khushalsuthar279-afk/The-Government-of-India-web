@@ -1,0 +1,67 @@
+{
+  "portal": "NEW DELHI — The Government of India",
+  "version": "1.0",
+  "news": [
+    {
+      "id": "news-1",
+      "category": "Parliament",
+      "date": "2026-12-10",
+      "title": "Parliament Session Commences in New Delhi",
+      "summary": "Key legislative agendas and national development initiatives are underway as representatives gather in the central hall."
+    },
+    {
+      "id": "news-2",
+      "category": "Governance",
+      "date": "2026-12-04",
+      "title": "Digital Governance & Infrastructure Modernization",
+      "summary": "New nationwide initiatives aim to streamline citizen services, transparency, and heritage conservation across capital institutions."
+    },
+    {
+      "id": "news-3",
+      "category": "Youth & Education",
+      "date": "2026-11-28",
+      "title": "National Youth Parliament Registrations Open",
+      "summary": "University and college students across India can register to participate in legislative simulations and policy research tracks."
+    }
+  ],
+  "initiatives": [
+    {
+      "id": "init-1",
+      "title": "Digital Sansad & Open Parliament",
+      "focus": "Transparency & Access",
+      "summary": "Making legislative debates, committee reports, and parliamentary archives accessible to every citizen across India."
+    },
+    {
+      "id": "init-2",
+      "title": "Youth Leadership & Civic Engagement",
+      "focus": "Education & Internships",
+      "summary": "Empowering students and young professionals to participate in policy research, internships, and nation-building programs."
+    },
+    {
+      "id": "init-3",
+      "title": "Digital India Public Infrastructure",
+      "focus": "e-Governance",
+      "summary": "Expanding secure digital identity, citizen service portals, and real-time public grievance redressal across urban and rural regions."
+    }
+  ],
+  "gallery": [
+    {
+      "id": "gal-1",
+      "title": "Sansad Bhavan Emblem",
+      "caption": "Architectural symbol of the Parliament of India in New Delhi.",
+      "image": "indian-parliament-new-building-vector-icon_302321-4470.avif"
+    },
+    {
+      "id": "gal-2",
+      "title": "Central Vista Heritage",
+      "caption": "Civic precinct housing India's core executive and legislative institutions.",
+      "image": "indian-parliament-new-building-vector-icon_302321-4470.avif"
+    },
+    {
+      "id": "gal-3",
+      "title": "National Digital Archive",
+      "caption": "Visual chronicle of key parliamentary milestones and public outreach.",
+      "image": "indian-parliament-new-building-vector-icon_302321-4470.avif"
+    }
+  ]
+}

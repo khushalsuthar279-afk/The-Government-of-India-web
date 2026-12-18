@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<government country="India" capital="New Delhi" portal="NEW DELHI PR Portal">
+    <administration>
+        <branch id="executive">
+            <title>Executive Branch</title>
+            <head>President of India &amp; Prime Minister of India</head>
+            <summary>Comprising the President, Vice-President, and the Union Council of Ministers headed by the Prime Minister, responsible for national policy execution and governance.</summary>
+            <keyOffices>
+                <office>Rashtrapati Bhavan (Office of the President)</office>
+                <office>Prime Minister&apos;s Office (PMO)</office>
+                <office>Cabinet Secretariat</office>
+            </keyOffices>
+        </branch>
+
+        <branch id="legislative">
+            <title>Legislative Branch — Parliament of India</title>
+            <head>Lok Sabha &amp; Rajya Sabha Secretariats</head>
+            <summary>The supreme legislative body of the Republic of India, consisting of the President and the two Houses: the House of the People (Lok Sabha) and the Council of States (Rajya Sabha).</summary>
+            <keyOffices>
+                <office>Speaker of the Lok Sabha</office>
+                <office>Chairman of the Rajya Sabha</office>
+                <office>Parliamentary Standing Committees</office>
+            </keyOffices>
+        </branch>
+
+        <branch id="secretariat">
+            <title>Administrative &amp; Civil Services</title>
+            <head>Union Ministries &amp; Constitutional Bodies</head>
+            <summary>Dedicated ministries, departments, and constitutional commissions that implement welfare schemes, safeguard democratic institutions, and maintain public records.</summary>
+            <keyOffices>
+                <office>Ministry of Home Affairs</office>
+                <office>Ministry of Electronics &amp; Information Technology</office>
+                <office>Election Commission of India</office>
+            </keyOffices>
+        </branch>
+    </administration>
+</government>

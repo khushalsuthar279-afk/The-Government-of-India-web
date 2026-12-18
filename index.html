@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Delhi — The Government of India</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. FULL CINEMATIC BLUE INTRO SPLASH -->
+    <div class="splash-overlay" id="splashOverlay">
+        <img src="logo.jpg" alt="Indian Parliament Logo" class="splash-logo">
+        <div class="splash-title">NEW DELHI</div>
+    </div>
+
+    <!-- 2. REFINED WHITE HOUSE-STYLE HEADER -->
+    <div class="header-shell" id="headerShell">
+        <header>
+            <button class="menu-btn" id="menuBtn" aria-label="Open Navigation Menu">
+                <span></span>
+                <span></span>
+            </button>
+
+            <a class="center-brand" onclick="showPage('home')">
+                <img src="logo1.png" alt="Indian Parliament" class="logo">
+                <span class="brand-label">NEW DELHI</span>
+            </a>
+
+            <button class="search-icon-btn" onclick="showPage('news'); setTimeout(() => document.getElementById('newsSearchInput').focus(), 200);" aria-label="Search News">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+        </header>
+
+        <nav class="sub-nav-strip" aria-label="Quick Links">
+            <a onclick="showPage('news')" data-nav="news">News</a>
+            <a onclick="showPage('contact')" data-nav="contact">Contact</a>
+            <a onclick="showPage('administration')" data-nav="administration">Administration</a>
+            <a onclick="showPage('priorities')" data-nav="priorities">Priorities</a>
+            <a onclick="showPage('history')" data-nav="history">History</a>
+            <a onclick="showPage('gallery')" data-nav="gallery">Gallery</a>
+            <a onclick="showPage('president')" data-nav="president">President</a>
+        </nav>
+    </div>
+
+    <!-- 3. SLIDE-OUT LEFT DRAWER (Matching screenshots 2 & 4) -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="side-drawer" id="sideDrawer" aria-label="Main Navigation Drawer">
+        <div class="drawer-close-row">
+            <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close Menu">&times;</button>
+        </div>
+
+        <button class="drawer-item" onclick="showPage('news')"><span>NEWS</span><span>&#9656;</span></button>
+
+        <button class="drawer-item" onclick="toggleSub('sub-admin')"><span>ADMINISTRATION</span><span>&#9662;</span></button>
+        <div class="drawer-submenu open" id="sub-admin">
+            <a onclick="showPage('president')">President of India</a>
+            <a onclick="showPage('administration')">Prime Minister &amp; Cabinet</a>
+            <a onclick="showPage('parliament')">Parliament of India</a>
+            <a onclick="showPage('administration')">Union Ministries</a>
+        </div>
+
+        <button class="drawer-item" onclick="showPage('priorities')"><span>PRIORITIES</span><span>&#9656;</span></button>
+
+        <button class="drawer-item" onclick="toggleSub('sub-history')"><span>ABOUT &amp; HISTORY</span><span>&#9662;</span></button>
+        <div class="drawer-submenu" id="sub-history">
+            <a onclick="showPage('history')">Historical Timeline</a>
+            <a onclick="showPage('parliament')">About Parliament</a>
+        </div>
+
+        <button class="drawer-item" onclick="toggleSub('sub-media')"><span>MEDIA</span><span>&#9662;</span></button>
+        <div class="drawer-submenu" id="sub-media">
+            
+            <a onclick="showPage('video-library')">Video Library</a>
+        </div>
+
+        <button class="drawer-item" onclick="showPage('contact')"><span>CONTACT US</span><span>&#9656;</span></button>
+
+        <div class="drawer-cards">
+            <div class="drawer-card" onclick="showPage('president')">
+                <div class="drawer-card-art">
+                    <img src="Precident.webp" alt="Office of the President">
+                    
+                </div>
+                <p>About the President</p>
+            </div>
+            <div class="drawer-card" onclick="showPage('administration')">
+                <div class="drawer-card-art">
+                    <img src="Pm.jpg" alt="Union Administration">
+                    
+                </div>
+                <p>Executive Office</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 10-SECOND FULL-WIDTH TOP SLIDE-DOWN FORM -->
+    <div class="top-slide-panel" id="welcomePanel" role="dialog" aria-labelledby="welcomePanelTitle">
+        <button class="panel-close" id="closePanelBtn" aria-label="Close">&times;</button>
+        <div class="panel-inner">
+            <img src="logo.jpg" alt="Indian Parliament Logo" class="panel-logo">
+            <div class="panel-org">INDIAN PARLIAMENT</div>
+            <div class="panel-city">NEW DELHI</div>
+            <h3 class="panel-title" id="welcomePanelTitle">Welcome to Golden Age</h3>
+            <p class="panel-sub">Register your email for live updates and news.</p>
+            <form id="panelForm" novalidate>
+                <div class="panel-form-row">
+                    <input type="email" id="panel-email" placeholder="Enter your email address" required>
+                    <button type="submit" class="panel-btn">JOIN NOW</button>
+                </div>
+                <span class="panel-error" id="panel-email-error"></span>
+                <div class="panel-success" id="panel-success"></div>
+            </form>
+        </div>
+    </div>
+
+    <main>
+        <!-- HOME VIEW -->
+        <section id="page-home" class="page-view active">
+            <!-- Opening Full-Bleed Cinematic Loop Video (revealed as blue intro fades) -->
+            <div class="hero-video-section">
+                <video autoplay loop muted playsinline>
+                    <source src="Entry.mp4" type="video/mp4">
+                </video>
+                <div class="hero-overlay-tint"></div>
+                <div class="hero-caption">
+                    
+                </div>
+            </div>
+
+            <!-- Animated Appear & Fade Text -->
+            <section class="animated-text-section">
+                <div class="animated-text-box">
+                    <p id="fadingQuote">Building a self-reliant, confident, and progressive India for every generation.</p>
+                </div>
+                <div class="quote-accent-line"></div>
+            </section>
+
+            <!-- Four Full-Width Cinematic Videos (White Background, No Heading) -->
+            <section class="cinematic-videos-band">
+                <div class="full-video-item"><video autoplay loop muted playsinline controls><source src="Defence.mp4" type="video/mp4"></video></div>
+                <div class="full-video-item"><video autoplay loop muted playsinline controls><source src="Diplomacy.mp4" type="video/mp4"></video></div>
+                <div class="full-video-item"><video autoplay loop muted playsinline controls><source src="Airforce.mp4" type="video/mp4"></video></div>
+                <div class="full-video-item"><video autoplay loop muted playsinline controls><source src="Melody.mp4" type="video/mp4"></video></div>
+            </section>
+        </section>
+
+        <!-- NEWS VIEW (Search + Filter Dropdown + White Editorial List) -->
+        <section id="page-news" class="page-view">
+            <div class="news-hero-band">
+                <div class="news-search-box">
+                    <input type="text" id="newsSearchInput" placeholder="Search News">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1e293b" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </div>
+                <select class="news-filter-select" id="newsCategoryFilter">
+                    <option value="ALL">All Releases</option>
+                    <option value="Parliament">Parliament</option>
+                    <option value="Governance">Governance</option>
+                    <option value="Youth & Education">Youth &amp; Education</option>
+                </select>
+            </div>
+            <div class="news-list-wrap" id="news-container"></div>
+        </section>
+
+        <!-- ADMINISTRATION VIEW (Profile Hero + XML Branches) -->
+        <section id="page-administration" class="page-view">
+            <div class="admin-profile-hero">
+                <h1>Union Administration</h1>
+                <div class="office-sub">Executive &amp; Legislative Leadership &bull; New Delhi</div>
+                <div class="admin-portrait-frame">
+                    <img src="Pm.jpg" alt="Government of India Emblem">
+                    <span>Government of India</span>
+                </div>
+            </div>
+            <div class="admin-bio-wrap">
+                <div class="breadcrumb">Administration &rsaquo; Office of Governance</div>
+                <p style="font-size:16.5px;line-height:1.8;color:#334155;margin-bottom:32px;">
+                    The Government of India operates through a constitutional parliamentary system centered in New Delhi. The Executive, Legislative, and Administrative wings coordinate national policy, infrastructure modernization, digital governance, and public welfare initiatives across every state and union territory.
+                </p>
+                <div id="admin-container"></div>
+                <div style="text-align:center;">
+                    <a class="back-btn" onclick="showPage('home')">&larr; Back to Home</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRIORITIES VIEW -->
+        <section id="page-priorities" class="page-view">
+            <div class="subpage-wrap">
+                <h1 class="page-heading">NATIONAL PRIORITIES</h1>
+                <div id="initiatives-container"></div>
+                <a class="back-btn" onclick="showPage('home')">&larr; Back to Home</a>
+            </div>
+        </section>
+
+        <!-- HISTORY TIMELINE VIEW (Cream Numbered Expandable Rows) -->
+        <section id="page-history" class="page-view">
+            <div class="history-section">
+                <div class="history-wrap">
+                    <h1 class="page-heading" style="text-align:left;border-bottom-color:#d6d0c4;">History of India</h1>
+                    <p class="history-intro">From ancient civilizations to the world’s largest democracy. Select any era to open the full account.</p>
+
+                    <div class="timeline-item" onclick="this.classList.toggle('expanded')">
+                        <div class="timeline-row">
+                            <span class="timeline-num">01</span>
+                            <div class="timeline-main"><h3>Indus Valley &amp; Vedic Era</h3><div class="era-date">3300 BCE – 600 BCE</div></div>
+                            <span class="timeline-arrow">&#8599;</span>
+                        </div>
+                        <div class="timeline-detail">One of the world’s earliest urban civilizations flourished along the Indus basin with planned cities, drainage systems, and trade networks, followed by the Vedic period that shaped early Indian philosophy and literature.</div>
+                    </div>
+
+                    <div class="timeline-item" onclick="this.classList.toggle('expanded')">
+                        <div class="timeline-row">
+                            <span class="timeline-num">02</span>
+                            <div class="timeline-main"><h3>Classical Empires &amp; Golden Age</h3><div class="era-date">322 BCE – 550 CE</div></div>
+                            <span class="timeline-arrow">&#8599;</span>
+                        </div>
+                        <div class="timeline-detail">The Maurya and Gupta empires advanced governance, mathematics, astronomy, architecture, and diplomacy across the Indian subcontinent, leaving enduring legacies including the Ashokan Lion Capital.</div>
+                    </div>
+
+                    <div class="timeline-item" onclick="this.classList.toggle('expanded')">
+                        <div class="timeline-row">
+                            <span class="timeline-num">03</span>
+                            <div class="timeline-main"><h3>Medieval Heritage &amp; Architecture</h3><div class="era-date">550 CE – 1750s</div></div>
+                            <span class="timeline-arrow">&#8599;</span>
+                        </div>
+                        <div class="timeline-detail">Centuries of cultural exchange forged iconic art, literature, music, and architectural monuments across regions, enriching India’s pluralistic heritage.</div>
+                    </div>
+
+                    <div class="timeline-item" onclick="this.classList.toggle('expanded')">
+                        <div class="timeline-row">
+                            <span class="timeline-num">04</span>
+                            <div class="timeline-main"><h3>Freedom Struggle &amp; Independence</h3><div class="era-date">1857 – 1947</div></div>
+                            <span class="timeline-arrow">&#8599;</span>
+                        </div>
+                        <div class="timeline-detail">Through widespread civic movements and non-violent resistance, India achieved independence on August 15, 1947, marking the beginning of sovereign self-governance.</div>
+                    </div>
+
+                    <div class="timeline-item" onclick="this.classList.toggle('expanded')">
+                        <div class="timeline-row">
+                            <span class="timeline-num">05</span>
+                            <div class="timeline-main"><h3>The Republic &amp; Constitution</h3><div class="era-date">1950 – 1990s</div></div>
+                            <span class="timeline-arrow">&#8599;</span>
+                        </div>
+                        <div class="timeline-detail">The Constitution of India came into effect on January 26, 1950, establishing a sovereign democratic republic anchored by parliamentary institutions, independent courts, and fundamental rights.</div>
+                    </div>
+
+                    <div class="timeline-item" onclick="this.classList.toggle('expanded')">
+                        <div class="timeline-row">
+                            <span class="timeline-num">06</span>
+                            <div class="timeline-main"><h3>Modern &amp; Digital India</h3><div class="era-date">2000s – Present</div></div>
+                            <span class="timeline-arrow">&#8599;</span>
+                        </div>
+                        <div class="timeline-detail">Rapid progress in digital public infrastructure, space exploration, renewable energy, and Atma Nirbhar Bharat drives India’s role on the global stage.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+
+        <!-- VIDEO LIBRARY VIEW -->
+        <section id="page-video-library" class="page-view">
+            <div class="subpage-wrap">
+                <h1 class="page-heading">VIDEO LIBRARY</h1>
+                <div class="card"><h2>Memorable Glimes</h2><video controls muted playsinline style="width:100%;margin-top:10px;border-radius:4px;"><source src="Defence.mp4" type="video/mp4"></video></div>
+                <div class="card"><h2>Memorable Glimes</h2><video controls muted playsinline style="width:100%;margin-top:10px;border-radius:4px;"><source src="Airforce.mp4" type="video/mp4"></video></div>
+                <div class="card"><h2>Memorable Glimes</h2><video controls muted playsinline style="width:100%;margin-top:10px;border-radius:4px;"><source src="Melody.mp4" type="video/mp4"></video></div>
+                <div class="card"><h2>Memorable Glimes</h2><video controls muted playsinline style="width:100%;margin-top:10px;border-radius:4px;"><source src="Diplomacy.mp4" type="video/mp4"></video></div>
+                <a class="back-btn" onclick="showPage('home')">&larr; Back to Home</a>
+            </div>
+        </section>
+
+        <!-- MEET YOUR PRESIDENT VIEW -->
+        <section id="page-president" class="page-view">
+            <div class="admin-profile-hero">
+                <h1>Office of the President</h1>
+                <div class="office-sub">Constitutional Head of the Republic of India</div>
+                <div class="admin-portrait-frame">
+                    <img src="Precident.webp" alt="">
+                    <span></span>
+                </div>
+            </div>
+            <div class="admin-bio-wrap">
+                <div class="breadcrumb">Administration &rsaquo; President of India</div>
+                <p style="font-size:16.5px;line-height:1.8;color:#334155;margin-bottom:32px;">
+                    The President of India is the ceremonial head of state and the Supreme Commander of the Indian Armed Forces, residing at Rashtrapati Bhavan in New Delhi. Upholding the Constitution of India, the Office represents national unity, democratic integrity, and the collective spirit of citizens across every state and union territory.
+                </p>
+
+                <div class="card">
+                    <h2 style="text-align:center;margin-bottom:16px;">Request a Meeting / Send a Message</h2>
+                    <form id="presidentForm" novalidate>
+                        <div class="wh-field">
+                            <label for="pres-name">Full Name <span class="req-star">*</span></label>
+                            <input type="text" id="pres-name" placeholder="Enter your full name" required>
+                            <span class="error-msg" id="pres-name-error"></span>
+                        </div>
+                        <div class="wh-field">
+                            <label for="pres-email">Email Address <span class="req-star">*</span></label>
+                            <input type="email" id="pres-email" placeholder="Enter your email address" required>
+                            <span class="error-msg" id="pres-email-error"></span>
+                        </div>
+                        <div class="wh-field">
+                            <label for="pres-city">City / State <span class="req-star">*</span></label>
+                            <input type="text" id="pres-city" placeholder="e.g. Mumbai, Maharashtra" required>
+                            <span class="error-msg" id="pres-city-error"></span>
+                        </div>
+                        <div class="wh-field">
+                            <label for="pres-purpose">Purpose of Visit / Message <span class="req-star">*</span></label>
+                            <select id="pres-purpose" required>
+                                <option value="">-select an item-</option>
+                                <option value="Rashtrapati Bhavan Educational Visit">Rashtrapati Bhavan Educational Visit</option>
+                                <option value="Citizen Greeting / Tribute">Citizen Greeting / Tribute</option>
+                                <option value="Official Public Representation">Official Public Representation</option>
+                            </select>
+                            <span class="error-msg" id="pres-purpose-error"></span>
+                        </div>
+                        <div class="wh-field">
+                            <label for="pres-msg">Message <span class="req-star">*</span></label>
+                            <textarea id="pres-msg" rows="4" placeholder="Write your message or visit details..." required></textarea>
+                            <span class="error-msg" id="pres-msg-error"></span>
+                        </div>
+                        <button type="submit" class="submit-blue-btn">JOIN NOW</button>
+                        <div class="success-banner" id="president-success"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT US VIEW (Matching Screenshot 6) -->
+        <section id="page-contact" class="page-view">
+            <div class="contact-wrap">
+                <p class="contact-quote">“Together we will build a strong, self-reliant, and united India — guided by our Constitution, our heritage, and our shared commitment to every citizen.”</p>
+                <div class="contact-quote-author">New Delhi &bull; Official Citizen Desk</div>
+
+                <p class="required-note">Fields marked with an <span class="req-star">*</span> are required.</p>
+
+                <form id="contactForm" novalidate>
+                    <div class="wh-field">
+                        <label for="con-topic">Subject / Inquiry Type <span class="req-star">*</span></label>
+                        <select id="con-topic" required>
+                            <option value="">-select an item-</option>
+                            <option value="General Inquiry">General Inquiry</option>
+                            <option value="Public Initiatives & Policy">Public Initiatives &amp; Policy</option>
+                            <option value="Parliament Visit Information">Parliament Visit Information</option>
+                            <option value="Media & Press Desk">Media &amp; Press Desk</option>
+                        </select>
+                        <span class="error-msg" id="con-topic-error"></span>
+                    </div>
+
+                    <div class="wh-field">
+                        <label for="con-prefix">Prefix <span class="req-star">*</span></label>
+                        <select id="con-prefix" required>
+                            <option value="">-select an item-</option>
+                            <option value="Mr.">Mr.</option>
+                            <option value="Ms.">Ms.</option>
+                            <option value="Mrs.">Mrs.</option>
+                            <option value="Dr.">Dr.</option>
+                        </select>
+                        <span class="error-msg" id="con-prefix-error"></span>
+                    </div>
+
+                    <div class="wh-field">
+                        <label for="con-fname">First Name <span class="req-star">*</span></label>
+                        <input type="text" id="con-fname" placeholder="Enter your first name" required>
+                        <span class="error-msg" id="con-fname-error"></span>
+                    </div>
+
+                    <div class="wh-field">
+                        <label for="con-lname">Last Name <span class="req-star">*</span></label>
+                        <input type="text" id="con-lname" placeholder="Enter your last name" required>
+                        <span class="error-msg" id="con-lname-error"></span>
+                    </div>
+
+                    <div class="wh-field">
+                        <label for="con-email">Email Address <span class="req-star">*</span></label>
+                        <input type="email" id="con-email" placeholder="Enter your email address" required>
+                        <span class="error-msg" id="con-email-error"></span>
+                    </div>
+
+                    <div class="wh-field">
+                        <label for="con-msg">Your Message <span class="req-star">*</span></label>
+                        <textarea id="con-msg" rows="5" placeholder="Write your message..." required></textarea>
+                        <span class="error-msg" id="con-msg-error"></span>
+                    </div>
+
+                    <button type="submit" class="submit-blue-btn">SUBMIT MESSAGE</button>
+                    <div class="success-banner" id="contact-success"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ABOUT INDIAN PARLIAMENT VIEW -->
+        <section id="page-parliament" class="page-view">
+            <div class="subpage-wrap">
+                <h1 class="page-heading">ABOUT INDIAN PARLIAMENT</h1>
+                <div class="card">
+                    <h2>The Supreme Legislative Body</h2>
+                    <p>The Parliament of India (Sansad) consists of the President of India and two Houses: the Rajya Sabha (Council of States) and the Lok Sabha (House of the People), located in New Delhi.</p>
+                </div>
+                <div class="card">
+                    <h2>Lok Sabha &amp; Rajya Sabha</h2>
+                    <p>Together, both Houses deliberate national policy, pass legislation, and safeguard the constitutional framework of the Republic.</p>
+                </div>
+                <a class="back-btn" onclick="showPage('home')">&larr; Back to Home</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>EXPLORE</h3>
+                <ul>
+                    <li><a onclick="showPage('home')">Home</a></li>
+                    <li><a onclick="showPage('news')">News &amp; Releases</a></li>
+                    <li><a onclick="showPage('administration')">Administration</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>PRIORITIES</h3>
+                <ul>
+                    <li><a onclick="showPage('priorities')">National Priorities</a></li>
+                    <li><a onclick="showPage('history')">History of India</a></li>
+                    <li><a onclick="showPage('parliament')">About Parliament</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>MEDIA</h3>
+                <ul>
+                    
+                    <li><a onclick="showPage('video-library')">Video Library</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>ENGAGE</h3>
+                <ul>
+                    <li><a onclick="showPage('president')">Meet Your President</a></li>
+                    <li><a onclick="showPage('contact')">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">NEW DELHI &bull; THE GOVERNMENT OF INDIA</div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
